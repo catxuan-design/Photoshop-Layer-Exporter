@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSD图层批量导出工具</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <img src="/favicon.png" alt="" class="app-icon">
+    <div>
+      <h1>PSD图层批量导出工具</h1>
+      <p id="productMeta">v1.0.0 · by catxuan</p>
+    </div>
+    <div id="summary" class="summary" aria-live="polite">等待文件</div>
+  </header>
+
+  <main>
+    <section class="settings" aria-labelledby="settingsTitle">
+      <div class="section-heading">
+        <h2 id="settingsTitle">导出设置</h2>
+        <span id="saveState">已保存</span>
+      </div>
+      <div class="settings-grid">
+        <fieldset>
+          <legend>图层范围</legend>
+          <label class="check"><input id="exportGroups" type="checkbox"> <span>拼合组并导出</span></label>
+          <label class="check"><input id="includeHidden" type="checkbox"> <span>隐藏图层导出</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>图片尺寸</legend>
+          <label class="radio"><input id="sizeCanvas" name="sizeMode" type="radio" value="canvas" checked> <span>画布尺寸原位置</span></label>
+          <label class="radio"><input id="sizeTrim" name="sizeMode" type="radio" value="trim"> <span>按内容边缘裁切</span></label>
+        </fieldset>
+        <fieldset class="naming-fieldset">
+          <legend>文件命名</legend>
+          <div class="mode-row">
+            <label class="radio"><input id="namingLayer" name="namingMode" type="radio" value="layer" checked> <span>图层名</span></label>
+            <label class="radio"><input id="namingAffix" name="namingMode" type="radio" value="affix"> <span>前缀/后缀</span></label>
+            <label class="radio"><input id="namingCustom" name="namingMode" type="radio" value="custom"> <span>改名+序号</span></label>
+            <label class="radio"><input id="namingGroup" name="namingMode" type="radio" value="group"> <span>群组名+序号</span></label>
+          </div>
+          <div id="affixFields" class="name-fields" hidden>
+            <label>前缀<input id="prefix" type="text" maxlength="80" placeholder="例如：角色_"></label>
+            <label>后缀<input id="suffix" type="text" maxlength="80" placeholder="例如：_完成"></label>
+          </div>
+          <div id="customFields" class="name-fields single" hidden>
+            <label>基础名称<input id="baseName" type="text" maxlength="120" value="图层" placeholder="例如：部件"></label>
+          </div>
+          <div id="sequenceFields" class="name-fields" hidden>
+            <label>编号位数<select id="sequenceDigits">
+              <option value="1">1（1）</option>
+              <option value="2">2（01）</option>
+              <option value="3">3（001）</option>
+              <option value="4">4（0001）</option>
+              <option value="5">5（00001）</option>
+              <option value="6">6（000001）</option>
+            </select></label>
+            <label>起始号<input id="sequenceStart" type="number" min="0" max="999999999" step="1" value="1"></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="dropZone" class="drop-zone" tabindex="0" aria-label="拖入PSD文件或文件夹">
+      <div class="drop-mark">PSD</div>
+      <div>
+        <h2>拖入 PSD 文件或文件夹</h2>
+        <p>支持多文件与文件夹递归，松开后立即导出</p>
+      </div>
+    </section>
+
+    <section class="jobs" aria-labelledby="jobsTitle">
+      <div class="section-heading actions-heading">
+        <h2 id="jobsTitle">导出任务</h2>
+        <div class="actions">
+          <button id="cancelButton" type="button" class="secondary">取消等待任务</button>
+          <button id="clearButton" type="button" class="secondary">清空已完成</button>
+        </div>
+      </div>
+      <div id="jobList" class="job-list" aria-live="polite">
+        <div class="empty-state">尚未添加文件</div>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

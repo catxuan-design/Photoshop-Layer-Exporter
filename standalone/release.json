@@ -1,0 +1,12 @@
+{
+  "folder": "psd图层批量导出软件",
+  "id": "psd",
+  "exeName": "PSD图层批量导出工具.exe",
+  "displayName": "PSD图层批量导出工具",
+  "version": "1.1.1",
+  "icon": "assets/app.ico",
+  "entry": "launcher.pyw",
+  "versionFile": "app/config.py",
+  "prefix": "v",
+  "ui": "webui"
+}
