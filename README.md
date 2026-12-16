@@ -5,3 +5,8 @@
 
 在 [Releases](https://github.com/catxuan-design/Photoshop-Layer-Exporter/releases) 下载对应文件。附 SHA-256 校验。
 本版整理自现有发布构建；核对了归档与原构建清单，未重新运行 Photoshop 或实际导出。
+
+## Photoshop 按组名重命名图层 v2.1
+
+[独立下载 JSX](https://github.com/catxuan-design/Photoshop-Layer-Exporter/releases/tag/rename-groups-v2.1)。
+在 Photoshop 打开文档，从「文件 → 脚本 → 浏览」运行。按「组名 + 序号」重命名当前文档的图层，支持嵌套组、独立计数、分隔符及序号宽度。无组图层使用指定前缀。建议先在文档副本上运行。
